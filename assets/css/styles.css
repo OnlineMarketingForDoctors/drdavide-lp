@@ -1186,3 +1186,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .why-intro { padding-bottom: 28px; }
   .why-grid { margin-top: 8px; }
 }
+
+/* Footer: privacy policy and cookie settings */
+.footer-legal-links { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; margin-left: 18px; }
+.footer-legal-links a { color: var(--white); font-weight: 600; }

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+  <!-- Google Consent Mode v2: everything denied until the visitor chooses (assets/js/consent.js); a saved choice is applied here, before Tag Manager loads -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500});
+    try { var cdc = JSON.parse(localStorage.getItem('cd-consent') || 'null'); if (cdc && cdc.v === 1 && Date.now() - cdc.t < 31536000000) { gtag('consent', 'update', {analytics_storage: cdc.a ? 'granted' : 'denied', ad_storage: cdc.m ? 'granted' : 'denied', ad_user_data: cdc.m ? 'granted' : 'denied', ad_personalization: cdc.m ? 'granted' : 'denied'}); } } catch (e) {}
+  </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M39T7P9V"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -20,6 +27,7 @@
   <link rel="preload" as="image" imagesrcset="/assets/img/gen/theatre-hero-1400.webp 1400w, /assets/img/gen/theatre-hero-2000.webp 2000w" imagesizes="100vw" media="(min-width: 900px)">
   <link rel="preload" as="image" imagesrcset="/assets/img/gen/theatre-hero-mobile-900.webp 900w, /assets/img/gen/theatre-hero-mobile-1500.webp 1300w" imagesizes="100vw" media="(max-width: 899px)">
   <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/consent.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -862,7 +870,7 @@
     <div class="container footer-legal">
       <p class="footer-disclaimer">The information on this page is for general guidance and does not replace a consultation with a qualified surgeon. All surgery carries risks, including bleeding, infection, scarring and changes in sensation. Results vary between individuals and cannot be guaranteed. Dr Costantino Davide is listed on the GMC Specialist Register for plastic surgery, number 6100124.</p>
       <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> Dr Costantino Davide</p>
+        <p>&copy; <span data-year>2026</span> Dr Costantino Davide <span class="footer-legal-links"><a href="https://www.costantinodavide.com/privacy-policy/">Privacy policy</a><button type="button" class="footer-cookies" data-cookie-open>Cookie settings</button></span></p>
         <p>Powered by <a href="https://onlinemarketingfordoctors.com/" target="_blank" rel="noopener">Online Marketing For Doctors</a></p>
       </div>
     </div>
@@ -874,5 +882,6 @@
 
   <script src="https://link.msgsndr.com/js/form_embed.js"></script>
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
 </body>
 </html>

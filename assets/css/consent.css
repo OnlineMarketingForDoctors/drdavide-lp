@@ -1,0 +1,39 @@
+/* Cookie banner (matches the main costantinodavide.com banner) */
+.cookie-banner {
+  --cb-navy: #1A3350; --cb-brass: #C6A27A; --cb-brass-light: #DDC3A2; --cb-ink: #0E1C2E; --cb-text: #1A2B40;
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 300;
+  display: flex; justify-content: center; pointer-events: none;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .3s cubic-bezier(.22, .61, .36, 1), transform .3s cubic-bezier(.22, .61, .36, 1);
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.cookie-banner.is-open { opacity: 1; transform: none; }
+.cookie-banner[hidden] { display: none; }
+.cookie-card {
+  pointer-events: auto; width: min(100%, 760px); padding: clamp(20px, 3vw, 28px);
+  border-radius: 24px; background: #FFFFFF; color: var(--cb-text);
+  box-shadow: 0 24px 60px -20px rgba(14, 28, 46, .55), 0 0 0 1px rgba(26, 51, 80, .08);
+}
+.cookie-title { margin: 0; font-family: "Tenor Sans", "Gill Sans", sans-serif; font-size: 1.5rem; color: var(--cb-navy); }
+.cookie-text { margin: 6px 0 0; font-size: .9688rem; line-height: 1.6; }
+.cookie-text a { color: var(--cb-navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--cb-brass); text-underline-offset: 3px; margin-right: 10px; }
+.cookie-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.cookie-btn {
+  min-height: 44px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(26, 51, 80, .25); background: #FFFFFF; color: var(--cb-navy);
+  font: 700 .8125rem/1 "Figtree", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  transition: background-color .25s, border-color .25s;
+}
+.cookie-btn:hover { border-color: var(--cb-navy); }
+.cookie-btn--accept { border-color: var(--cb-brass); background: var(--cb-brass); color: var(--cb-ink); }
+.cookie-btn--accept:hover { border-color: var(--cb-brass-light); background: var(--cb-brass-light); }
+.cookie-btn:focus-visible { outline: 2px solid var(--cb-brass); outline-offset: 3px; }
+@media (max-width: 599px) {
+  .cookie-banner { left: 8px; right: 8px; bottom: 8px; }
+  .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .cookie-btn { padding: 0 12px; }
+}
+
+/* Footer link that reopens the banner */
+.footer-cookies { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.footer-cookies:hover { color: #DDC3A2; }

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+  <!-- Google Consent Mode v2: everything denied until the visitor chooses (assets/js/consent.js); a saved choice is applied here, before Tag Manager loads -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500});
+    try { var cdc = JSON.parse(localStorage.getItem('cd-consent') || 'null'); if (cdc && cdc.v === 1 && Date.now() - cdc.t < 31536000000) { gtag('consent', 'update', {analytics_storage: cdc.a ? 'granted' : 'denied', ad_storage: cdc.m ? 'granted' : 'denied', ad_user_data: cdc.m ? 'granted' : 'denied', ad_personalization: cdc.m ? 'granted' : 'denied'}); } } catch (e) {}
+  </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M39T7P9V"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -64,6 +71,7 @@
     footer a { color: var(--white); font-weight: 600; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
+  <link rel="stylesheet" href="/assets/css/consent.css">
 </head>
 <body>
   <div class="wrap">
@@ -94,7 +102,9 @@
 
     <footer>
       <p>Powered by <a href="https://onlinemarketingfordoctors.com/" target="_blank" rel="noopener">Online Marketing For Doctors</a></p>
+      <p><a href="https://www.costantinodavide.com/privacy-policy/">Privacy policy</a> &middot; <button type="button" class="footer-cookies" data-cookie-open>Cookie settings</button></p>
     </footer>
   </div>
+  <script src="/assets/js/consent.js" defer></script>
 </body>
 </html>
