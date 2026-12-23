@@ -313,22 +313,6 @@
     });
   }
 
-  /* ---------- Mobile action bar: hidden while the enquiry form or the cookie banner is on screen ---------- */
-  var mobileBar = document.querySelector('[data-mobile-bar]');
-  if (mobileBar) {
-    var formInView = false;
-    var cookieOpen = false;
-    var updateBar = function () { mobileBar.classList.toggle('is-hidden', formInView || cookieOpen); };
-    var formCard = document.querySelector('.book-form');
-    if (formCard && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        formInView = entries[0].isIntersecting; updateBar();
-      }, { rootMargin: '0px 0px -40px 0px' }).observe(formCard);
-    }
-    document.addEventListener('cd-cookie-banner', function (e) { cookieOpen = !!e.detail; updateBar(); });
-    if (document.documentElement.classList.contains('cookie-banner-open')) { cookieOpen = true; updateBar(); }
-  }
-
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 })();

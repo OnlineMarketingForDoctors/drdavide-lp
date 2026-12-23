@@ -33,18 +33,11 @@
     '</div>';
   document.body.appendChild(banner);
 
-  // Tells the page (e.g. the mobile action bar) when the banner opens or closes
-  function announce(on) {
-    document.documentElement.classList.toggle('cookie-banner-open', on);
-    try { document.dispatchEvent(new CustomEvent('cd-cookie-banner', { detail: on })); } catch (e) {}
-  }
   function open() {
-    announce(true);
     banner.hidden = false;
     requestAnimationFrame(function () { banner.classList.add('is-open'); });
   }
   function close() {
-    announce(false);
     banner.classList.remove('is-open');
     setTimeout(function () { if (!banner.classList.contains('is-open')) banner.hidden = true; }, 300);
   }
