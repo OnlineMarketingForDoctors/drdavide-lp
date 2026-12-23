@@ -836,6 +836,17 @@
             data-cookie-consent="true"
             data-cookie-consent-provider="auto"
             title="LP Form"></iframe>
+          <!-- Passes the visitor's advertising consent to the form as the URL parameter ad_consent (granted / denied / not_set) for a hidden field; assets/js/consent.js updates it when the choice changes -->
+          <script>
+            (function () {
+              try {
+                var f = document.getElementById('inline-Lp9l7e4aHfZ1Xum5ykQl');
+                var c = JSON.parse(localStorage.getItem('cd-consent') || 'null');
+                var v = c && c.v === 1 && Date.now() - c.t < 31536000000 ? (c.m ? 'granted' : 'denied') : 'not_set';
+                var u = new URL(f.src); u.searchParams.set('ad_consent', v); f.src = u.toString();
+              } catch (e) {}
+            })();
+          </script>
           <p class="form-privacy">We only use your details to arrange your consultation.</p>
         </div>
       </div>

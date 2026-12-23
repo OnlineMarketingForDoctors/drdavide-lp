@@ -53,6 +53,19 @@
       document.cookie = name + '=; Max-Age=0; path=/';
     });
   }
+  // Keeps the ad_consent URL parameter of LeadConnector forms on the page in step with the choice
+  // (it fills the form's hidden "ad_consent" field). The form reloads only if the value changes.
+  function syncForms(value) {
+    Array.prototype.forEach.call(document.querySelectorAll('iframe[src*="/widget/form/"]'), function (f) {
+      try {
+        var u = new URL(f.src);
+        if (u.searchParams.get('ad_consent') === value) return;
+        u.searchParams.set('ad_consent', value);
+        f.src = u.toString();
+      } catch (e) {}
+    });
+  }
+
   function choose(ok) {
     var before = saved();
     try { localStorage.setItem(KEY, JSON.stringify({ v: 1, a: ok ? 1 : 0, m: ok ? 1 : 0, t: Date.now() })); } catch (e) {}
@@ -61,6 +74,7 @@
       window.gtag('consent', 'update', { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v });
     }
     if (!ok) { clearCookies(/^_ga/); clearCookies(/^(_gcl|_fbp|_fbc)/); }
+    syncForms(v);
     close();
     // Tags that already ran keep running until the page changes, so reload once when consent is withdrawn
     if (before && (before.a || before.m) && !ok) location.reload();
