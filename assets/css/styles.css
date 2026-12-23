@@ -1190,3 +1190,39 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Footer: privacy policy and cookie settings */
 .footer-legal-links { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; margin-left: 18px; }
 .footer-legal-links a { color: var(--white); font-weight: 600; }
+
+/* =========================================================
+   MOBILE: enquiry form near the top, fixed action bar
+   ========================================================= */
+.mobile-bar { display: none; }
+
+@media (max-width: 899px) {
+  /* The booking section moves up to sit straight after the hero; desktop keeps it at the end */
+  .lp-main { display: flex; flex-direction: column; }
+  .lp-main > .hero { order: -2; }
+  .lp-main > .book { order: -1; }
+
+  .mobile-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(14, 28, 46, .96);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, .5);
+    transition: transform .35s var(--ease), visibility .35s;
+  }
+  .mobile-bar.is-hidden { transform: translateY(110%); visibility: hidden; }
+  .mobile-bar-btn {
+    position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; border-radius: 999px; text-decoration: none;
+    font-size: .875rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .mobile-bar-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .mobile-bar-btn--call { border: 1px solid rgba(255, 255, 255, .4); color: var(--white); }
+  .mobile-bar-btn--enquire { background: var(--brass); color: var(--navy-ink); }
+
+  /* Room for the bar at the end of the page, and the back-to-top button sits above it */
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .to-top { bottom: calc(82px + env(safe-area-inset-bottom)); }
+}
